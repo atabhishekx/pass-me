@@ -60,7 +60,7 @@ export default function App() {
         </div>
 
         <Toaster
-          position="top-right"
+          position="bottom-right"
           toastOptions={{
             duration: 3500,
             style: {

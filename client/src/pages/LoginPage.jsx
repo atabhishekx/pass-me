@@ -25,7 +25,7 @@ export default function LoginPage() {
     try {
       const user = await login({ email: email.trim(), password });
       toast.success(`Welcome back, ${user.name}!`);
-      if (user.role === 'admin' && redirectTo === '/') {
+      if (user.role === 'admin' && (redirectTo === '/' || redirectTo === '/my-tickets')) {
         navigate('/admin', { replace: true });
       } else {
         navigate(redirectTo, { replace: true });

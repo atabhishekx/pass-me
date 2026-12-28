@@ -1,7 +1,9 @@
 import { QrCode } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Footer() {
+  const { isAuthenticated, isAdmin } = useAuth();
   const institution =
     import.meta.env.VITE_INSTITUTION_NAME ||
     'Configurable Campus Event Ecosystem';
@@ -28,9 +30,18 @@ export default function Footer() {
           <Link to="/" className="hover:text-slate-900">
             Events
           </Link>
-          <Link to="/login" className="hover:text-slate-900">
-            Log in
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              to={isAdmin ? '/admin' : '/my-tickets'}
+              className="hover:text-slate-900"
+            >
+              {isAdmin ? 'Admin console' : 'My tickets'}
+            </Link>
+          ) : (
+            <Link to="/login" className="hover:text-slate-900">
+              Log in
+            </Link>
+          )}
         </div>
       </div>
     </footer>

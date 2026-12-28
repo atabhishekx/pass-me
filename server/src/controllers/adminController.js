@@ -266,10 +266,17 @@ const runTicketVerification = async (rawCode) => {
   }
 
   if (ticket.checkedIn) {
+    const formattedTime = ticket.checkedInAt
+      ? new Intl.DateTimeFormat('en-IN', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+          timeZone: 'Asia/Kolkata',
+        }).format(ticket.checkedInAt) + ' IST'
+      : 'an earlier scan';
     return {
       valid: false,
       status: 'already_checked_in',
-      message: `Ticket ${ticketCode} was already checked in at ${ticket.checkedInAt?.toISOString()}.`,
+      message: `Ticket ${ticketCode} was already checked in on ${formattedTime}.`,
       ticket,
     };
   }

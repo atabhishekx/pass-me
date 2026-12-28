@@ -9,9 +9,10 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    logout();
     setMenuOpen(false);
-    navigate('/');
+    navigate('/', { replace: true });
+    // Defer clearing auth slightly so ProtectedRoute does not bounce to /login with stale state.from
+    setTimeout(() => logout(), 0);
   };
 
   const navLinkClass = ({ isActive }) =>
