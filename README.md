@@ -38,7 +38,12 @@ A full-stack fest ticketing and QR-based entry verification platform built by **
 
 ## Screenshots
 
-![pass-me Admin Console & Gate Scanner](docs/screenshots/gate-scanner.png)
+| | |
+| :---: | :---: |
+| ![pass-me Screenshot 1](docs/screenshots/Submission/submission%20(1).jpeg) | ![pass-me Screenshot 2](docs/screenshots/Submission/submission%20(2).jpeg) |
+| ![pass-me Screenshot 3](docs/screenshots/Submission/submission%20(3).jpeg) | ![pass-me Screenshot 4](docs/screenshots/Submission/submission%20(4).jpeg) |
+
+*More views available in [`docs/screenshots/Submission/`](docs/screenshots/Submission/).*
 
 ## Roadmap — Phase 6 (Planned AI Features)
 

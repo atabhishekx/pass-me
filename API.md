@@ -83,6 +83,8 @@ Standard error response format:
 | :--- | :--- | :--- | :--- |
 | `GET` | `/tickets/my` | Bearer | List authenticated user's tickets & QR codes |
 | `GET` | `/tickets/:ticketCode` | Owner / Admin | Fetch a single ticket by `PM-XXXXXXXX` code |
+| `POST` | `/tickets/:ticketCode/email` | Owner / Admin | Send or resend the HTML QR pass email (Brevo HTTPS / Gmail SMTP) |
+| `POST` | `/tickets/:ticketCode/cancel` | Owner / Admin | Cancel enrollment (≥72h before event start) & release seat atomically |
 
 ---
 

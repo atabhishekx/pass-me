@@ -38,6 +38,9 @@ Required environment variables:
 | `CLOUDINARY_API_SECRET` | From Cloudinary Dashboard |
 | `RAZORPAY_KEY_ID` | `rzp_test_...` |
 | `RAZORPAY_KEY_SECRET` | Razorpay Test Mode secret |
+| `BREVO_API_KEY` | Brevo v3 API key (recommended for Render Free Tier over HTTPS) |
+| `BREVO_SENDER_EMAIL` | Verified sender email in Brevo |
+| `EMAIL_USER` / `EMAIL_PASS` | Optional Gmail SMTP fallback for local dev (16-char App Password) |
 
 Verify live health: `https://<your-render-url>.onrender.com/api/health` → confirm `database: "connected"`, `cloudinary: "configured"`, `razorpay: "configured"`.
 
@@ -72,3 +75,5 @@ Environment variables:
 | Response shows `"stack"` field | `NODE_ENV` is not `production` | Set `NODE_ENV=production` on Render |
 | Opening Render `/` shows 404 | Routes live under `/api/*` | Check `/api/health` |
 | Data lands in `test` DB | Missing `DATABASE_NAME` | Set `DATABASE_NAME=pass-me` on Render |
+| Email times out on Render | Render Free Tier blocks SMTP ports 25/465/587 | Use `BREVO_API_KEY` + `BREVO_SENDER_EMAIL` (HTTPS port 443) |
+| Brevo returns `401 unauthorized` | Authorized IP blocking enabled | Disable IP restriction in Brevo → Security → Authorised IPs |
