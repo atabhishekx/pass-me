@@ -21,4 +21,8 @@ export const ticketApi = {
     const { data } = await api.post('/payments/fail', { razorpay_order_id });
     return data;
   },
+  async emailTicket(ticketCode) {
+    const { data } = await api.post(`/tickets/${encodeURIComponent(ticketCode)}/email`);
+    return data;
+  },
 };

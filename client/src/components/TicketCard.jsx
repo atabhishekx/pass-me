@@ -1,4 +1,8 @@
-import { Calendar, CheckCircle2, Clock, Download, MapPin, Maximize2 } from 'lucide-react';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
+import { Calendar, CheckCircle2, Clock, Download, Mail, MapPin, Maximize2 } from 'lucide-react';
+import { ticketApi } from '../api/ticketApi.js';
+import { getErrorMessage } from '../api/client.js';
 import {
   CATEGORY_LABELS,
   formatEventDate,
@@ -16,6 +20,20 @@ const STATUS_BADGES = {
 export default function TicketCard({ ticket, onExpand }) {
   const event = ticket.event || {};
   const isConfirmed = ticket.registrationStatus === 'confirmed';
+  const [sendingEmail, setSendingEmail] = useState(false);
+
+  const handleSendEmail = async () => {
+    if (!ticket.ticketCode) return;
+    setSendingEmail(true);
+    try {
+      const res = await ticketApi.emailTicket(ticket.ticketCode);
+      toast.success(res.message || 'QR pass emailed.');
+    } catch (err) {
+      toast.error(getErrorMessage(err, 'Could not send email right now.'));
+    } finally {
+      setSendingEmail(false);
+    }
+  };
 
   const handleDownload = () => {
     if (!ticket.qrDataUrl) return;
@@ -115,14 +133,23 @@ export default function TicketCard({ ticket, onExpand }) {
         </span>
 
         {isConfirmed && ticket.qrDataUrl && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={sendingEmail}
+              onClick={handleSendEmail}
+              className="inline-flex items-center gap-1 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 font-medium text-teal-800 hover:bg-teal-100 disabled:opacity-60"
+            >
+              <Mail className="h-3 w-3" aria-hidden="true" />
+              {sendingEmail ? 'Sending...' : 'Email'}
+            </button>
             <button
               type="button"
               onClick={() => onExpand(ticket)}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
             >
               <Maximize2 className="h-3 w-3" aria-hidden="true" />
-              Show QR
+              QR
             </button>
             <button
               type="button"

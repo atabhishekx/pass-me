@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { env } from './config/env.js';
 import { isCloudinaryConfigured } from './config/cloudinary.js';
 import { isRazorpayConfigured } from './config/razorpay.js';
+import { isEmailConfigured } from './services/emailService.js';
 import authRoutes from './routes/authRoutes.js';
 import eventRoutes from './routes/eventRoutes.js';
 import registrationRoutes from './routes/registrationRoutes.js';
@@ -59,6 +60,7 @@ app.get('/api/health', (_req, res) => {
       integrations: {
         cloudinary: isCloudinaryConfigured ? 'configured' : 'not_configured',
         razorpay: isRazorpayConfigured ? 'configured' : 'not_configured',
+        email: isEmailConfigured ? 'configured' : 'not_configured',
       },
       uptimeSeconds: Math.round(process.uptime()),
       timestamp: new Date().toISOString(),

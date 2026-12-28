@@ -1,7 +1,10 @@
 import { connectDB, disconnectDB } from '../config/db.js';
 import { env } from '../config/env.js';
+import { CheckInLog } from '../models/CheckInLog.js';
 import { Event } from '../models/Event.js';
+import { Registration } from '../models/Registration.js';
 import { User } from '../models/User.js';
+import { generateQrDataUrl } from '../utils/qr.js';
 
 const ADMIN_EMAIL = (process.env.DEMO_ADMIN_EMAIL || 'admin@passme.test').toLowerCase();
 const ADMIN_PASSWORD = process.env.DEMO_ADMIN_PASSWORD || 'Admin@123';
@@ -13,6 +16,33 @@ const daysFromNow = (days, hour = 10, minute = 0) => {
   date.setDate(date.getDate() + days);
   date.setHours(hour, minute, 0, 0);
   return date;
+};
+
+const daysAgo = (days, hour = 11, minute = 15) => {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  date.setHours(hour, minute, 0, 0);
+  return date;
+};
+
+const ensureUser = async ({ name, email, password, role, department, yearOfStudy, studentId }) => {
+  let user = await User.findOne({ email });
+  if (!user) {
+    user = await User.create({
+      name,
+      email,
+      password,
+      role,
+      institution: env.institutionName,
+      department,
+      yearOfStudy: yearOfStudy || '',
+      studentId: studentId || '',
+    });
+    console.log(`[seed] Created ${role}: ${email}`);
+  } else {
+    console.log(`[seed] User exists: ${email}`);
+  }
+  return user;
 };
 
 const sampleEvents = (adminId) => [
@@ -112,7 +142,63 @@ const sampleEvents = (adminId) => [
     status: 'published',
     createdBy: adminId,
   },
+  // Edge-case fixture: tiny capacity event intentionally filled to capacity
+  {
+    title: 'Founders Fireside Chat (VIP Lab)',
+    description:
+      'Intimate roundtable session for student builders — intentionally seeded at full capacity (2/2) to test sold-out and overbooking protection.',
+    category: 'department',
+    bannerUrl:
+      'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(12, 17, 0),
+    venue: 'Incubation Room 101',
+    ticketPrice: 499,
+    capacity: 2,
+    organizerName: 'Abhishek Vishwakarma · Innovation Cell',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
 ];
+
+const ensureRegistration = async (spec) => {
+  const existing = await Registration.findOne({
+    event: spec.event,
+    user: spec.user,
+    registrationStatus: { $in: ['pending', 'confirmed'] },
+  });
+  if (existing) return existing;
+
+  const byCode = spec.ticketCode
+    ? await Registration.findOne({ ticketCode: spec.ticketCode })
+    : null;
+  if (byCode) return byCode;
+
+  const qrDataUrl =
+    spec.registrationStatus === 'confirmed' && spec.ticketCode
+      ? await generateQrDataUrl({
+          ticketCode: spec.ticketCode,
+          eventId: spec.event,
+          userId: spec.user,
+        })
+      : '';
+
+  const doc = await Registration.create({
+    ...spec,
+    qrDataUrl,
+  });
+  return doc;
+};
+
+const syncEventCounters = async (eventIds) => {
+  for (const eventId of eventIds) {
+    const [registeredCount, reservedCount] = await Promise.all([
+      Registration.countDocuments({ event: eventId, registrationStatus: 'confirmed' }),
+      Registration.countDocuments({ event: eventId, registrationStatus: 'pending' }),
+    ]);
+    await Event.updateOne({ _id: eventId }, { $set: { registeredCount, reservedCount } });
+  }
+};
 
 const seed = async () => {
   if (env.isProduction) {
@@ -123,51 +209,255 @@ const seed = async () => {
   try {
     await connectDB();
 
-    let admin = await User.findOne({ email: ADMIN_EMAIL });
-    if (!admin) {
-      admin = await User.create({
-        name: 'Abhishek Vishwakarma',
-        email: ADMIN_EMAIL,
-        password: ADMIN_PASSWORD,
-        role: 'admin',
-        institution: env.institutionName,
-        department: 'AI & ML — Event Operations',
-      });
-      console.log(`[seed] Created demo admin: ${ADMIN_EMAIL}`);
-    } else {
-      console.log(`[seed] Demo admin already exists: ${ADMIN_EMAIL}`);
+    const admin = await ensureUser({
+      name: 'Abhishek Vishwakarma',
+      email: ADMIN_EMAIL,
+      password: ADMIN_PASSWORD,
+      role: 'admin',
+      department: 'AI & ML — Event Operations',
+      studentId: 'PM-ADM-001',
+    });
+
+    const sanchita = await ensureUser({
+      name: 'Sanchita Warkad',
+      email: STUDENT_EMAIL,
+      password: STUDENT_PASSWORD,
+      role: 'student',
+      department: 'AI & ML',
+      yearOfStudy: 'TE',
+      studentId: 'PM-DEMO-001',
+    });
+
+    const radha = await ensureUser({
+      name: 'Radha',
+      email: 'radha@passme.test',
+      password: STUDENT_PASSWORD,
+      role: 'student',
+      department: 'Computer Engineering',
+      yearOfStudy: 'SE',
+      studentId: 'PM-DEMO-002',
+    });
+
+    const krishna = await ensureUser({
+      name: 'Krishna',
+      email: 'krishna@passme.test',
+      password: STUDENT_PASSWORD,
+      role: 'student',
+      department: 'AI & DS',
+      yearOfStudy: 'BE',
+      studentId: 'PM-DEMO-003',
+    });
+
+    // Seed events
+    const eventMap = {};
+    let createdEvents = 0;
+    for (const item of sampleEvents(admin._id)) {
+      let ev = await Event.findOne({ title: item.title });
+      if (!ev) {
+        ev = await Event.create(item);
+        createdEvents += 1;
+      }
+      eventMap[item.title] = ev;
     }
 
-    let student = await User.findOne({ email: STUDENT_EMAIL });
-    if (!student) {
-      student = await User.create({
-        name: 'Sanchita Warkad',
-        email: STUDENT_EMAIL,
-        password: STUDENT_PASSWORD,
-        role: 'student',
-        institution: env.institutionName,
-        department: 'AI & ML',
-        yearOfStudy: 'TE',
-        studentId: 'PM-DEMO-001',
+    const hackathon = eventMap['Zephyr AI Hackathon 2027'];
+    const cultural = eventMap['Sojourn Cultural Night'];
+    const workshop = eventMap['Full-Stack API & System Design Workshop'];
+    const futsal = eventMap['Inter-Department Futsal Cup'];
+    const lecture = eventMap['Deploying Production LLMs — Guest Lecture'];
+    const club = eventMap['Open Source & GitHub Club Meetup'];
+    const vip = eventMap['Founders Fireside Chat (VIP Lab)'];
+
+    // Transactional registrations covering paid, free, pending, failed, checked-in & sold-out
+    const regSpecs = [
+      // Paid confirmed (not checked in)
+      {
+        event: hackathon._id,
+        user: sanchita._id,
+        ticketCode: 'PM-A1B2C3D4',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'paid',
+        amountPaid: hackathon.ticketPrice,
+        razorpayOrderId: 'order_SeedHack001',
+        razorpayPaymentId: 'pay_SeedHack001',
+        checkedIn: false,
+        createdAt: daysAgo(6, 10, 20),
+      },
+      // Paid confirmed (checked in)
+      {
+        event: hackathon._id,
+        user: radha._id,
+        ticketCode: 'PM-7E8C5D2F',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'paid',
+        amountPaid: hackathon.ticketPrice,
+        razorpayOrderId: 'order_SeedHack002',
+        razorpayPaymentId: 'pay_SeedHack002',
+        checkedIn: true,
+        checkedInAt: daysAgo(1, 18, 30),
+        checkedInBy: admin._id,
+        createdAt: daysAgo(5, 14, 10),
+      },
+      // Paid confirmed (Cultural)
+      {
+        event: cultural._id,
+        user: krishna._id,
+        ticketCode: 'PM-4D5E6F70',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'paid',
+        amountPaid: cultural.ticketPrice,
+        razorpayOrderId: 'order_SeedCult001',
+        razorpayPaymentId: 'pay_SeedCult001',
+        checkedIn: false,
+        createdAt: daysAgo(4, 16, 45),
+      },
+      // Paid pending (active hold for 15 min)
+      {
+        event: cultural._id,
+        user: radha._id,
+        registrationStatus: 'pending',
+        paymentStatus: 'pending',
+        amountPaid: cultural.ticketPrice,
+        razorpayOrderId: 'order_SeedPending001',
+        reservationExpiresAt: new Date(Date.now() + 15 * 60 * 1000),
+        checkedIn: false,
+        createdAt: daysAgo(0, 12, 0),
+      },
+      // Paid failed (cancelled attempt)
+      {
+        event: hackathon._id,
+        user: krishna._id,
+        registrationStatus: 'cancelled',
+        paymentStatus: 'failed',
+        amountPaid: hackathon.ticketPrice,
+        razorpayOrderId: 'order_SeedFailed001',
+        checkedIn: false,
+        createdAt: daysAgo(3, 9, 15),
+      },
+      // Free confirmed (Workshop, Futsal, Lecture, Club)
+      {
+        event: workshop._id,
+        user: krishna._id,
+        ticketCode: 'PM-3F4A1B8C',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'free',
+        amountPaid: 0,
+        checkedIn: false,
+        createdAt: daysAgo(5, 11, 30),
+      },
+      {
+        event: futsal._id,
+        user: sanchita._id,
+        ticketCode: 'PM-9A0B4D6E',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'free',
+        amountPaid: 0,
+        checkedIn: true,
+        checkedInAt: daysAgo(1, 9, 10),
+        checkedInBy: admin._id,
+        createdAt: daysAgo(7, 15, 5),
+      },
+      {
+        event: lecture._id,
+        user: radha._id,
+        ticketCode: 'PM-2C3D4E5F',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'free',
+        amountPaid: 0,
+        checkedIn: false,
+        createdAt: daysAgo(2, 13, 25),
+      },
+      {
+        event: club._id,
+        user: krishna._id,
+        ticketCode: 'PM-8F9E0D1C',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'free',
+        amountPaid: 0,
+        checkedIn: false,
+        createdAt: daysAgo(2, 17, 40),
+      },
+      // Sold-out edge case: 2/2 seats filled
+      {
+        event: vip._id,
+        user: sanchita._id,
+        ticketCode: 'PM-C0FFEE01',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'paid',
+        amountPaid: vip.ticketPrice,
+        razorpayOrderId: 'order_SeedVip001',
+        razorpayPaymentId: 'pay_SeedVip001',
+        checkedIn: false,
+        createdAt: daysAgo(8, 10, 0),
+      },
+      {
+        event: vip._id,
+        user: radha._id,
+        ticketCode: 'PM-C0FFEE02',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'paid',
+        amountPaid: vip.ticketPrice,
+        razorpayOrderId: 'order_SeedVip002',
+        razorpayPaymentId: 'pay_SeedVip002',
+        checkedIn: true,
+        checkedInAt: daysAgo(0, 10, 45),
+        checkedInBy: admin._id,
+        createdAt: daysAgo(7, 19, 30),
+      },
+    ];
+
+    let seededRegs = 0;
+    let checkedInReg = null;
+    for (const spec of regSpecs) {
+      const before = await Registration.exists({
+        event: spec.event,
+        user: spec.user,
+        ...(spec.ticketCode && { ticketCode: spec.ticketCode }),
       });
-      console.log(`[seed] Created demo student: ${STUDENT_EMAIL}`);
-    } else {
-      console.log(`[seed] Demo student already exists: ${STUDENT_EMAIL}`);
+      const reg = await ensureRegistration(spec);
+      if (!before) seededRegs += 1;
+      if (spec.ticketCode === 'PM-7E8C5D2F') checkedInReg = reg;
     }
 
-    const events = sampleEvents(admin._id);
-    let createdCount = 0;
+    // Recalculate exact event counters so stats match registrations 100%
+    await syncEventCounters(Object.values(eventMap).map((e) => e._id));
 
-    for (const item of events) {
-      const exists = await Event.exists({ title: item.title });
-      if (!exists) {
-        await Event.create(item);
-        createdCount += 1;
+    // Seed sample CheckInLog audit trail (valid scan + duplicate attempt)
+    if (checkedInReg) {
+      const logCount = await CheckInLog.countDocuments();
+      if (logCount === 0) {
+        await CheckInLog.insertMany([
+          {
+            registration: checkedInReg._id,
+            ticketCode: 'PM-7E8C5D2F',
+            scanner: admin._id,
+            valid: true,
+            status: 'checked_in',
+            message: 'Check-in successful for Radha.',
+            attemptedAt: daysAgo(1, 18, 30),
+          },
+          {
+            registration: checkedInReg._id,
+            ticketCode: 'PM-7E8C5D2F',
+            scanner: admin._id,
+            valid: false,
+            status: 'already_checked_in',
+            message: 'Duplicate entry blocked: PM-7E8C5D2F was already checked in.',
+            attemptedAt: daysAgo(1, 18, 35),
+          },
+        ]);
       }
     }
 
+    const [totalUsers, totalEvents, totalRegs, totalLogs] = await Promise.all([
+      User.countDocuments(),
+      Event.countDocuments(),
+      Registration.countDocuments(),
+      CheckInLog.countDocuments(),
+    ]);
+
     console.log(
-      `[seed] Seed complete. Added ${createdCount} new event(s) (${events.length - createdCount} already existed).`
+      `[seed] Complete. Added ${createdEvents} event(s), ${seededRegs} registration(s). Totals: users=${totalUsers}, events=${totalEvents}, registrations=${totalRegs}, checkInLogs=${totalLogs}`
     );
   } catch (err) {
     console.error('[seed] Failed:', err.message);

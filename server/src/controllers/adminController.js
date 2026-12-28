@@ -1,3 +1,4 @@
+import { CheckInLog } from '../models/CheckInLog.js';
 import { Event } from '../models/Event.js';
 import { Registration } from '../models/Registration.js';
 import { User } from '../models/User.js';
@@ -363,6 +364,15 @@ export const checkInTicket = asyncHandler(async (req, res) => {
     .populate('checkedInBy', 'name email');
 
   if (checkedInTicket) {
+    await CheckInLog.create({
+      registration: checkedInTicket._id,
+      ticketCode,
+      scanner: req.user._id,
+      valid: true,
+      status: 'checked_in',
+      message: `Check-in successful for ${checkedInTicket.user?.name || ticketCode}.`,
+    }).catch(() => {});
+
     return res.status(200).json({
       success: true,
       message: `Check-in successful for ${checkedInTicket.user?.name || ticketCode}.`,
@@ -380,10 +390,25 @@ export const checkInTicket = asyncHandler(async (req, res) => {
     .populate('checkedInBy', 'name email');
 
   if (!existing) {
+    await CheckInLog.create({
+      ticketCode,
+      scanner: req.user._id,
+      valid: false,
+      status: 'not_found',
+      message: `No ticket found for code ${ticketCode}.`,
+    }).catch(() => {});
     throw new ApiError(404, `No ticket found for code ${ticketCode}.`);
   }
 
   if (existing.checkedIn) {
+    await CheckInLog.create({
+      registration: existing._id,
+      ticketCode,
+      scanner: req.user._id,
+      valid: false,
+      status: 'already_checked_in',
+      message: `Duplicate entry blocked: ${ticketCode} was already checked in.`,
+    }).catch(() => {});
     return res.status(409).json({
       success: false,
       message: `Duplicate entry blocked: ${ticketCode} was already checked in.`,
@@ -393,6 +418,15 @@ export const checkInTicket = asyncHandler(async (req, res) => {
       },
     });
   }
+
+  await CheckInLog.create({
+    registration: existing._id,
+    ticketCode,
+    scanner: req.user._id,
+    valid: false,
+    status: 'not_confirmed',
+    message: `Cannot check in ticket ${ticketCode} (status: ${existing.registrationStatus}).`,
+  }).catch(() => {});
 
   return res.status(400).json({
     success: false,

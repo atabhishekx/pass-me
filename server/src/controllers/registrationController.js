@@ -3,6 +3,10 @@ import { getRazorpayClient, isRazorpayConfigured } from '../config/razorpay.js';
 import { Event } from '../models/Event.js';
 import { Registration } from '../models/Registration.js';
 import {
+  isEmailConfigured,
+  sendTicketConfirmationEmail,
+} from '../services/emailService.js';
+import {
   RESERVATION_TTL_MINUTES,
   claimFreeSeatAtomically,
   generateUniqueTicketCode,
@@ -81,9 +85,18 @@ export const registerForFreeEvent = asyncHandler(async (req, res) => {
     });
 
     await registration.populate([
-      { path: 'event', select: 'title category date venue bannerUrl ticketPrice institution' },
+      { path: 'event', select: 'title category date venue bannerUrl ticketPrice institution organizerName' },
       { path: 'user', select: 'name email department yearOfStudy studentId' },
     ]);
+
+    // Non-blocking HTML QR confirmation email
+    sendTicketConfirmationEmail({
+      ticket: registration,
+      event: registration.event,
+      user: registration.user,
+    }).catch((mailErr) => {
+      console.warn('[email] Failed to send free ticket email:', mailErr.message);
+    });
 
     res.status(201).json({
       success: true,
@@ -398,9 +411,18 @@ export const verifyPayment = asyncHandler(async (req, res) => {
   }
 
   await confirmed.populate([
-    { path: 'event', select: 'title category date venue bannerUrl ticketPrice institution' },
+    { path: 'event', select: 'title category date venue bannerUrl ticketPrice institution organizerName' },
     { path: 'user', select: 'name email department yearOfStudy studentId' },
   ]);
+
+  // Non-blocking HTML QR confirmation email
+  sendTicketConfirmationEmail({
+    ticket: confirmed,
+    event: confirmed.event,
+    user: confirmed.user,
+  }).catch((mailErr) => {
+    console.warn('[email] Failed to send paid ticket email:', mailErr.message);
+  });
 
   return res.status(200).json({
     success: true,
@@ -523,5 +545,57 @@ export const getTicketByCode = asyncHandler(async (req, res) => {
   res.status(200).json({
     success: true,
     data: { ticket },
+  });
+});
+
+/**
+ * @route   POST /api/tickets/:ticketCode/email
+ * @access  Private (Ticket owner or Admin)
+ * @desc    Send or resend the HTML QR pass email for a confirmed ticket
+ */
+export const resendTicketEmail = asyncHandler(async (req, res) => {
+  if (!isEmailConfigured) {
+    throw new ApiError(
+      503,
+      'Email service is not configured yet. Add EMAIL_USER and EMAIL_PASS (Gmail App Password) on the server.'
+    );
+  }
+
+  const code = extractTicketCode(req.params.ticketCode);
+  if (!code) {
+    throw new ApiError(400, 'Invalid ticket code format. Expected PM-XXXXXXXX.');
+  }
+
+  const ticket = await Registration.findOne({ ticketCode: code })
+    .populate(
+      'event',
+      'title category date venue bannerUrl ticketPrice status institution organizerName'
+    )
+    .populate('user', 'name email department yearOfStudy studentId');
+
+  if (!ticket) {
+    throw new ApiError(404, 'Ticket not found.');
+  }
+
+  if (
+    ticket.user._id.toString() !== req.user._id.toString() &&
+    req.user.role !== 'admin'
+  ) {
+    throw new ApiError(403, 'You do not have permission to email this ticket.');
+  }
+
+  if (ticket.registrationStatus !== 'confirmed') {
+    throw new ApiError(400, 'Only confirmed tickets can be emailed.');
+  }
+
+  await sendTicketConfirmationEmail({
+    ticket,
+    event: ticket.event,
+    user: ticket.user,
+  });
+
+  res.status(200).json({
+    success: true,
+    message: `QR pass emailed to ${ticket.user.email}.`,
   });
 });
