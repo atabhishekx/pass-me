@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Eye, EyeOff, QrCode } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { getErrorMessage } from '../api/client.js';
+import BrandLogo from '../components/BrandLogo.jsx';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -53,14 +54,7 @@ export default function RegisterPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-lg flex-col justify-center px-4 py-12">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
-            <QrCode className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span className="font-display text-lg font-bold text-slate-900">
-            pass-me
-          </span>
-        </div>
+        <BrandLogo />
 
         <h1 className="mt-5 font-display text-2xl font-bold text-slate-900">
           Create your student account

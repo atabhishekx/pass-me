@@ -5,7 +5,7 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #f7f8fa;
+  --color-canvas: #f6f8fb;
   --color-surface: #ffffff;
   --color-ink: #0f172a;
   --color-ink-muted: #475569;
@@ -13,9 +13,10 @@
   --color-border-hair: #e2e8f0;
   --color-brand: #0d9488;
   --color-brand-hover: #0f766e;
+  --color-brand-bright: #2dd4bf;
   --color-brand-soft: #f0fdfa;
-  --color-amber-signal: #d97706;
-  --color-emerald-signal: #059669;
+  --color-amber-signal: #f59e0b;
+  --color-emerald-signal: #10b981;
 }
 
 @layer base {
@@ -103,6 +104,25 @@
     opacity: 1;
     transform: scale(1) translateY(0);
   }
+}
+
+@keyframes floatPass {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.4deg);
+  }
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(45, 212, 191, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.animate-float-pass {
+  animation: floatPass 5.5s ease-in-out infinite;
 }
 
 .animate-fade-up {

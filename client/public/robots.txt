@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /my-tickets
+
+Sitemap: https://pass-me.vercel.app/sitemap.xml

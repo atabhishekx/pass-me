@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { LogOut, Menu, QrCode, ShieldCheck, Ticket, X } from 'lucide-react';
+import { LogOut, Menu, ShieldCheck, Ticket, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
+import BrandLogo from './BrandLogo.jsx';
 
 export default function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -25,15 +26,10 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-slate-900"
+          className="flex items-center"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white">
-            <QrCode className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            pass-me
-          </span>
+          <BrandLogo />
         </Link>
 
         {/* Desktop navigation */}

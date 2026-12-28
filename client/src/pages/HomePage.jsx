@@ -20,32 +20,32 @@ import { EVENT_CATEGORIES } from '../utils/formatters.js';
 
 const SAMPLE_PASSES = [
   {
-    name: 'Abhishek Vishwakarma',
-    role: 'Builder · Technical',
+    category: 'Technical',
+    tag: 'Hackathon · Gate A',
     event: 'Zephyr AI Hackathon',
-    venue: 'Main Auditorium · Gate A',
+    venue: 'Main Auditorium · Fast Track',
     code: 'PM-3A9F0C12',
     price: 'INR 299',
   },
   {
-    name: 'Sanchita Warkad',
-    role: 'Cultural · Front Row',
+    category: 'Cultural',
+    tag: 'Main Stage · Evening',
     event: 'Sojourn Cultural Night',
     venue: 'Open Air Amphitheatre',
     code: 'PM-7B4E19A0',
     price: 'INR 199',
   },
   {
-    name: 'Radha',
-    role: 'Workshop · Lab Access',
+    category: 'Workshop',
+    tag: 'Hands-on · Lab Access',
     event: 'Full-Stack API Workshop',
     venue: 'Seminar Hall B, 3rd Floor',
     code: 'PM-9C12F84D',
     price: 'Free Pass',
   },
   {
-    name: 'Krishna',
-    role: 'Sports · Court Pass',
+    category: 'Sports',
+    tag: 'Tournament · Entry Pass',
     event: 'Inter-Dept Futsal Cup',
     venue: 'College Sports Turf',
     code: 'PM-5E08A31F',
@@ -88,6 +88,13 @@ export default function HomePage() {
   const [sampleIdx, setSampleIdx] = useState(0);
 
   const activeSample = SAMPLE_PASSES[sampleIdx];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSampleIdx((prev) => (prev + 1) % SAMPLE_PASSES.length);
+    }, 3600);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -141,60 +148,96 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Hero section — crisp Swiss ticket-stub aesthetic */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800">
-              <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
-              Campus Fest Ticketing Platform
+      {/* Hero section — bold slate + signal teal ticket-stub experience */}
+      <section className="relative overflow-hidden border-b border-slate-800 bg-[#0B1220] text-white">
+        <div
+          aria-hidden="true"
+          className="hero-dot-grid pointer-events-none absolute inset-0 opacity-60"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-teal-500/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl"
+        />
+
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-22">
+          <div className="animate-fade-up lg:col-span-7">
+            <p className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-200">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-teal-400" aria-hidden="true" />
+              Instant QR issuance &middot; Live gate verification
             </p>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
               Instant QR fest passes.
               <br />
-              <span className="text-teal-700">Zero gate queues.</span>
+              <span className="text-teal-300">Zero gate queues.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Browse technical hackathons, cultural nights, workshops, and club
-              events. Book free or paid passes in seconds and breeze through
-              check-in with a verified <span className="font-mono font-semibold text-slate-800">PM-</span> QR pass.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Book free or paid campus events in seconds. Every pass gets a
+              cryptographic <span className="font-mono font-semibold text-white">PM-</span> code
+              verified once at the gate — built for high-speed college fests.
             </p>
+
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#events"
-                className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
+                className="inline-flex items-center justify-center rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:-translate-y-0.5 hover:bg-teal-400"
               >
                 Explore events
               </a>
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                Atomic seat limits &middot; Single-scan QR security
-              </div>
+              <span className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-2.5 text-xs font-medium text-slate-300">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                Razorpay verified &middot; Atomic seat caps
+              </span>
             </div>
+
+            {/* Clean trust metrics */}
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-slate-800 pt-6">
+              <div>
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  Gate scan
+                </dt>
+                <dd className="mt-1 font-mono text-xl font-bold text-white">&lt; 1s</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  Pass codes
+                </dt>
+                <dd className="mt-1 font-mono text-xl font-bold text-teal-300">100%</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  Duplicates
+                </dt>
+                <dd className="mt-1 font-mono text-xl font-bold text-emerald-400">0</dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Signature interactive tactile pass-stub preview */}
-          <div className="animate-fade-up lg:col-span-5" style={{ animationDelay: '90ms' }}>
-            <div className="card-lift mx-auto max-w-sm rounded-2xl border border-slate-200 bg-white shadow-sm">
+          {/* Floating interactive event-category pass preview (no personal names) */}
+          <div className="animate-fade-up lg:col-span-5" style={{ animationDelay: '110ms' }}>
+            <div className="animate-float-pass mx-auto max-w-sm rounded-2xl border border-slate-700/80 bg-white text-slate-900 shadow-2xl shadow-teal-950/50">
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
                 <span className="font-display text-sm font-bold text-slate-900">
-                  pass-me
+                  pass<span className="text-teal-600">-</span>me
                 </span>
-                <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  Live Preview
+                  {activeSample.category}
                 </span>
               </div>
 
               <div className="p-5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
-                  {activeSample.role}
+                  {activeSample.tag}
                 </p>
                 <p className="mt-1 font-display text-xl font-bold text-slate-900">
                   {activeSample.event}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  {activeSample.venue} &middot; {activeSample.name}
+                  {activeSample.venue}
                 </p>
 
                 <div className="mt-5 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5">
@@ -205,8 +248,9 @@ export default function HomePage() {
                     <p className="mt-0.5 font-mono text-lg font-semibold text-slate-900">
                       {activeSample.code}
                     </p>
-                    <p className="mt-1 text-[11px] text-emerald-700">
-                      Verified for single entry
+                    <p className="mt-1 flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                      Single-entry verified
                     </p>
                   </div>
                   <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900">
@@ -218,30 +262,34 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Interactive attendee switcher */}
-                <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Preview sample pass">
-                  {SAMPLE_PASSES.map((person, idx) => (
-                    <button
-                      key={person.code}
-                      type="button"
-                      onClick={() => setSampleIdx(idx)}
-                      className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
-                        idx === sampleIdx
-                          ? 'border-teal-600 bg-teal-50 text-teal-800'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
-                      }`}
-                    >
-                      {person.name.split(' ')[0]}
-                    </button>
-                  ))}
+                {/* Auto-rotating category indicator dots (no names) */}
+                <div className="mt-4 flex items-center justify-between">
+                  <div className="flex items-center gap-1.5" role="group" aria-label="Preview event category pass">
+                    {SAMPLE_PASSES.map((item, idx) => (
+                      <button
+                        key={item.code}
+                        type="button"
+                        onClick={() => setSampleIdx(idx)}
+                        aria-label={`Preview ${item.category} pass`}
+                        className={`h-1.5 rounded-full transition-all ${
+                          idx === sampleIdx
+                            ? 'w-7 bg-teal-600'
+                            : 'w-2 bg-slate-200 hover:bg-slate-300'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono text-[11px] font-medium text-slate-400">
+                    0{sampleIdx + 1} / 0{SAMPLE_PASSES.length}
+                  </span>
                 </div>
               </div>
 
-              <div className="pass-tear-line mx-0" aria-hidden="true" />
+              <div className="border-t border-dashed border-slate-300" aria-hidden="true" />
 
               <div className="flex items-center justify-between px-5 py-3 text-xs text-slate-500">
-                <span>Scan at gate &lt; 1s</span>
-                <span className="font-mono font-semibold text-slate-800">
+                <span>Instant digital pass</span>
+                <span className="font-mono font-semibold text-slate-900">
                   {activeSample.price}
                 </span>
               </div>
