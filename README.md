@@ -2,11 +2,19 @@
 
 > **Instant QR fest passes. Zero gate queues.**
 
+![React](https://img.shields.io/badge/React-19-0D9488?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-0F172A?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0D9488?style=flat-square&logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20%2B-0F172A?style=flat-square&logo=nodedotjs&logoColor=white)
+![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-pass--me-059669?style=flat-square&logo=mongodb&logoColor=white)
+![Razorpay](https://img.shields.io/badge/Razorpay-Test_Mode-0284C7?style=flat-square)
+
 A full-stack fest ticketing and QR-based entry verification platform built by **Abhishek Vishwakarma** under the **Ascent Labs Flagship** brief (**Option B — PassEntry**), grounded in the college-fest ecosystem of **Thakur College of Engineering & Technology (TCET), Mumbai** (with configurable institutional branding — not hardcoded to any single college).
 
 - **GitHub:** https://github.com/atabhishekx/pass-me
-- **Lead Builder / Creator:** Abhishek Vishwakarma
-- **Default Personas / Team:** Abhishek Vishwakarma, Sanchita Warkad, Radha, Krishna
+- **Creator:** **Abhishek Vishwakarma** — [LinkedIn](https://www.linkedin.com/in/atabhishekx/) · [GitHub](https://github.com/atabhishekx/pass-me)
+- **API Health:** https://pass-me-7g7s.onrender.com/api/health
+- **Default Demo Team / Personas:** Abhishek Vishwakarma, Sanchita Warkad, Radha, Krishna
 
 ## Documentation
 
@@ -15,7 +23,28 @@ A full-stack fest ticketing and QR-based entry verification platform built by **
 | [ARCHITECTURE.md](ARCHITECTURE.md) | System design, Mermaid ER & payment sequence diagrams, concurrency & security model |
 | [AGENT.md](AGENT.md) | Conventions, commands, invariants, and file map for contributors & AI agents |
 | [API.md](API.md) | Complete REST API endpoint reference with examples |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Production runbook for Atlas, Cloudinary, Razorpay, Render & Vercel |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Production runbook for Atlas, Cloudinary, Razorpay, Brevo, Render & Vercel |
+
+## Key Features
+
+- **Instant `PM-` QR Passes:** Cryptographic `PM-<8 uppercase hex>` pass codes with downloadable PNG QR codes and fullscreen gate view.
+- **Zero Overbooking:** Atomic MongoDB `$expr` + `$inc` updates separate `registeredCount` and 15-minute `reservedCount` holds.
+- **Razorpay Test Mode Payments:** Backend order creation, HMAC-SHA256 verification (`crypto.timingSafeEqual`), and idempotent confirmation.
+- **72-Hour Cancel Enrollment:** Self-service cancellation (≥72h before event start) that automatically returns seats to the pool.
+- **HTML QR Confirmation Emails:** Brevo HTTPS API (for Render Free Tier) with automatic Gmail SMTP (CID inline QR) fallback + one-click resend.
+- **Enrollment Celebration Popup:** Personalized confetti confirmation modal with live QR code, pass code, and email confirmation badge.
+- **Admin Operations Console:** Live MongoDB-aggregated KPIs, Event CRUD with Cloudinary banner uploads, Registration search/filters, `CheckInLog` audit trail, and camera-based QR Gate Scanner (`html5-qrcode`) with atomic single-use check-in.
+- **Mobile-First UX & SEO:** Sticky mobile CTA bar, full-width tap targets, custom SVG logo/favicon, Open Graph, Twitter Card, `robots.txt`, `sitemap.xml`, and JSON-LD schema.
+
+## Screenshots
+
+![pass-me Admin Console & Gate Scanner](docs/screenshots/gate-scanner.png)
+
+## Roadmap — Phase 6 (Planned AI Features)
+
+- AI-powered event recommendations based on student branch & past registrations
+- Natural-language event search & Q&A assistant
+- Smart organizer analytics & attendance forecasting
 
 ---
 
