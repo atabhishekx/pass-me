@@ -36,6 +36,10 @@ A full-stack fest ticketing and QR-based entry verification platform built by **
 - **Admin Operations Console:** Live MongoDB-aggregated KPIs, Event CRUD with Cloudinary banner uploads, Registration search/filters, `CheckInLog` audit trail, and camera-based QR Gate Scanner (`html5-qrcode`) with atomic single-use check-in.
 - **Mobile-First UX & SEO:** Sticky mobile CTA bar, full-width tap targets, custom SVG logo/favicon, Open Graph, Twitter Card, `robots.txt`, `sitemap.xml`, and JSON-LD schema.
 
+## Demo Video
+
+▶️ **[Watch the pass-me Full HD Demo Video](docs/pass-me-linkedin-demo.mp4)** *(~2m 28s · Animated Problem → Fast Gate intro, live app walkthrough, QR pass, Admin Console & Gate Scanner)*
+
 ## Screenshots
 
 | | |
