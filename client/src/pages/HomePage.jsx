@@ -5,7 +5,9 @@ import {
   CalendarDays,
   CheckCircle2,
   QrCode,
+  ScanLine,
   Search,
+  Sparkles,
   Ticket,
   X,
 } from 'lucide-react';
@@ -15,6 +17,59 @@ import EventCard from '../components/EventCard.jsx';
 import EventCardSkeleton from '../components/EventCardSkeleton.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { EVENT_CATEGORIES } from '../utils/formatters.js';
+
+const SAMPLE_PASSES = [
+  {
+    name: 'Abhishek Vishwakarma',
+    role: 'Builder · Technical',
+    event: 'Zephyr AI Hackathon',
+    venue: 'Main Auditorium · Gate A',
+    code: 'PM-3A9F0C12',
+    price: 'INR 299',
+  },
+  {
+    name: 'Sanchita Warkad',
+    role: 'Cultural · Front Row',
+    event: 'Sojourn Cultural Night',
+    venue: 'Open Air Amphitheatre',
+    code: 'PM-7B4E19A0',
+    price: 'INR 199',
+  },
+  {
+    name: 'Radha',
+    role: 'Workshop · Lab Access',
+    event: 'Full-Stack API Workshop',
+    venue: 'Seminar Hall B, 3rd Floor',
+    code: 'PM-9C12F84D',
+    price: 'Free Pass',
+  },
+  {
+    name: 'Krishna',
+    role: 'Sports · Court Pass',
+    event: 'Inter-Dept Futsal Cup',
+    venue: 'College Sports Turf',
+    code: 'PM-5E08A31F',
+    price: 'Free Pass',
+  },
+];
+
+const HOW_IT_WORKS = [
+  {
+    icon: Search,
+    title: 'Discover campus events',
+    desc: 'Filter hackathons, cultural nights, workshops, sports, and clubs by price or date.',
+  },
+  {
+    icon: Ticket,
+    title: 'Claim or pay securely',
+    desc: 'Free passes issue instantly. Paid passes reserve a seat and verify via Razorpay.',
+  },
+  {
+    icon: ScanLine,
+    title: 'Scan once at the gate',
+    desc: 'Volunteers scan your PM- QR code in under a second with duplicate-entry blocking.',
+  },
+];
 
 export default function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -30,6 +85,9 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [reloadTick, setReloadTick] = useState(0);
+  const [sampleIdx, setSampleIdx] = useState(0);
+
+  const activeSample = SAMPLE_PASSES[sampleIdx];
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -115,27 +173,28 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Signature tactile pass-stub preview */}
-          <div className="lg:col-span-5">
-            <div className="mx-auto max-w-sm rounded-2xl border border-slate-200 bg-white shadow-sm">
+          {/* Signature interactive tactile pass-stub preview */}
+          <div className="animate-fade-up lg:col-span-5" style={{ animationDelay: '90ms' }}>
+            <div className="card-lift mx-auto max-w-sm rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
                 <span className="font-display text-sm font-bold text-slate-900">
                   pass-me
                 </span>
-                <span className="rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                  Sample Pass
+                <span className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  Live Preview
                 </span>
               </div>
 
               <div className="p-5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
-                  Technical &middot; Hackathon
+                  {activeSample.role}
                 </p>
                 <p className="mt-1 font-display text-xl font-bold text-slate-900">
-                  Zephyr AI Hackathon
+                  {activeSample.event}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  Main Auditorium &middot; Gate A Fast Track
+                  {activeSample.venue} &middot; {activeSample.name}
                 </p>
 
                 <div className="mt-5 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3.5">
@@ -144,15 +203,37 @@ export default function HomePage() {
                       Pass Code
                     </p>
                     <p className="mt-0.5 font-mono text-lg font-semibold text-slate-900">
-                      PM-3A9F0C12
+                      {activeSample.code}
                     </p>
                     <p className="mt-1 text-[11px] text-emerald-700">
                       Verified for single entry
                     </p>
                   </div>
-                  <div className="flex h-16 w-16 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900">
+                  <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900">
                     <QrCode className="h-11 w-11" aria-hidden="true" />
+                    <span
+                      aria-hidden="true"
+                      className="animate-scan-sweep pointer-events-none absolute inset-x-1 top-0 h-0.5 rounded-full bg-teal-500 shadow-[0_0_8px_#0d9488]"
+                    />
                   </div>
+                </div>
+
+                {/* Interactive attendee switcher */}
+                <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Preview sample pass">
+                  {SAMPLE_PASSES.map((person, idx) => (
+                    <button
+                      key={person.code}
+                      type="button"
+                      onClick={() => setSampleIdx(idx)}
+                      className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-colors ${
+                        idx === sampleIdx
+                          ? 'border-teal-600 bg-teal-50 text-teal-800'
+                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
+                      }`}
+                    >
+                      {person.name.split(' ')[0]}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -161,11 +242,36 @@ export default function HomePage() {
               <div className="flex items-center justify-between px-5 py-3 text-xs text-slate-500">
                 <span>Scan at gate &lt; 1s</span>
                 <span className="font-mono font-semibold text-slate-800">
-                  INR 299
+                  {activeSample.price}
                 </span>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Crisp 3-step explainer strip */}
+      <section className="border-b border-slate-200 bg-slate-50/70">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-7 sm:grid-cols-3 sm:px-6">
+          {HOW_IT_WORKS.map(({ icon: Icon, title, desc }, idx) => (
+            <div
+              key={title}
+              className="animate-fade-up flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4"
+              style={{ animationDelay: `${idx * 70}ms` }}
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-display text-sm font-bold text-slate-900">
+                  {title}
+                </h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                  {desc}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -301,8 +407,14 @@ export default function HomePage() {
             />
           ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {events.map((event) => (
-                <EventCard key={event._id} event={event} />
+              {events.map((event, idx) => (
+                <div
+                  key={event._id}
+                  className="animate-fade-up"
+                  style={{ animationDelay: `${Math.min(idx, 8) * 55}ms` }}
+                >
+                  <EventCard event={event} />
+                </div>
               ))}
             </div>
           )}

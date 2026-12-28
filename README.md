@@ -2,7 +2,20 @@
 
 > **Instant QR fest passes. Zero gate queues.**
 
-A full-stack fest ticketing and QR-based entry verification platform built under the **Ascent Labs Flagship** brief (**Option B — PassEntry**), grounded in the college-fest ecosystem of **Thakur College of Engineering & Technology (TCET), Mumbai** (with configurable institutional branding — not hardcoded to any single college).
+A full-stack fest ticketing and QR-based entry verification platform built by **Abhishek Vishwakarma** under the **Ascent Labs Flagship** brief (**Option B — PassEntry**), grounded in the college-fest ecosystem of **Thakur College of Engineering & Technology (TCET), Mumbai** (with configurable institutional branding — not hardcoded to any single college).
+
+- **GitHub:** https://github.com/atabhishekx/pass-me
+- **Lead Builder / Creator:** Abhishek Vishwakarma
+- **Default Personas / Team:** Abhishek Vishwakarma, Sanchita Warkad, Radha, Krishna
+
+## Documentation
+
+| Document | Contents |
+| :--- | :--- |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System design, Mermaid ER & payment sequence diagrams, concurrency & security model |
+| [AGENT.md](AGENT.md) | Conventions, commands, invariants, and file map for contributors & AI agents |
+| [API.md](API.md) | Complete REST API endpoint reference with examples |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Production runbook for Atlas, Cloudinary, Razorpay, Render & Vercel |
 
 ---
 
@@ -133,8 +146,8 @@ The API runs on `http://localhost:5000` by default.
 ```json
 POST /api/auth/register
 {
-  "name": "Aarav Sharma",
-  "email": "aarav@example.com",
+  "name": "Abhishek Vishwakarma",
+  "email": "abhishek@example.com",
   "password": "Password@123",
   "department": "AI & ML",
   "yearOfStudy": "TE"

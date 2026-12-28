@@ -24,7 +24,7 @@ export default function EventCard({ event }) {
   return (
     <Link
       to={`/events/${event._id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-500"
+      className="card-lift group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-teal-500"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
         <img
@@ -87,7 +87,7 @@ export default function EventCard({ event }) {
 
           <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors group-hover:bg-teal-600 group-hover:text-white">
             View pass
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </span>
         </div>
       </div>

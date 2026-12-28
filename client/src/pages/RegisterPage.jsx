@@ -90,7 +90,7 @@ export default function RegisterPage() {
               required
               value={form.name}
               onChange={handleChange}
-              placeholder="Aarav Sharma"
+              placeholder="Abhishek Vishwakarma"
               className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
             />
             {fieldErrors.name && (
@@ -110,7 +110,7 @@ export default function RegisterPage() {
               autoComplete="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="aarav@example.com"
+              placeholder="abhishek@example.com"
               className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
             />
             {fieldErrors.email && (

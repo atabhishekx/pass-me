@@ -34,6 +34,15 @@ export default function MyTicketsPage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!activeTicket) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveTicket(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeTicket]);
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -108,7 +117,7 @@ export default function MyTicketsPage() {
           onClick={() => setActiveTicket(null)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center"
+            className="animate-modal-pop w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between text-left">

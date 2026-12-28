@@ -26,6 +26,9 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-5 text-xs text-slate-500">
+          <span>
+            Built by <span className="font-semibold text-slate-700">Abhishek Vishwakarma</span>
+          </span>
           <span>{institution}</span>
           <Link to="/" className="hover:text-slate-900">
             Events

@@ -27,7 +27,7 @@ const sampleEvents = (adminId) => [
     venue: 'Main Auditorium & Innovation Lab',
     ticketPrice: 299,
     capacity: 200,
-    organizerName: 'AI & ML Student Committee',
+    organizerName: 'Abhishek Vishwakarma · AI & ML Committee',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
@@ -43,7 +43,7 @@ const sampleEvents = (adminId) => [
     venue: 'Open Air Amphitheatre',
     ticketPrice: 199,
     capacity: 500,
-    organizerName: 'Cultural Council',
+    organizerName: 'Sanchita Warkad · Cultural Council',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
@@ -59,7 +59,7 @@ const sampleEvents = (adminId) => [
     venue: 'Seminar Hall B, 3rd Floor',
     ticketPrice: 0,
     capacity: 120,
-    organizerName: 'Developers Guild',
+    organizerName: 'Radha · Developers Guild',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
@@ -75,7 +75,7 @@ const sampleEvents = (adminId) => [
     venue: 'College Sports Turf',
     ticketPrice: 0,
     capacity: 300,
-    organizerName: 'Sports Committee',
+    organizerName: 'Krishna · Sports Committee',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
@@ -126,12 +126,12 @@ const seed = async () => {
     let admin = await User.findOne({ email: ADMIN_EMAIL });
     if (!admin) {
       admin = await User.create({
-        name: 'pass-me Admin',
+        name: 'Abhishek Vishwakarma',
         email: ADMIN_EMAIL,
         password: ADMIN_PASSWORD,
         role: 'admin',
         institution: env.institutionName,
-        department: 'Event Operations',
+        department: 'AI & ML — Event Operations',
       });
       console.log(`[seed] Created demo admin: ${ADMIN_EMAIL}`);
     } else {
@@ -141,7 +141,7 @@ const seed = async () => {
     let student = await User.findOne({ email: STUDENT_EMAIL });
     if (!student) {
       student = await User.create({
-        name: 'Demo Student',
+        name: 'Sanchita Warkad',
         email: STUDENT_EMAIL,
         password: STUDENT_PASSWORD,
         role: 'student',
