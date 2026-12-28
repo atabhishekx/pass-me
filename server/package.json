@@ -1,0 +1,39 @@
+{
+  "name": "pass-me-server",
+  "version": "1.0.0",
+  "description": "Backend API for pass-me — Instant QR fest passes. Zero gate queues.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "pass-me",
+    "ticketing",
+    "qr",
+    "express",
+    "mongodb",
+    "razorpay"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.12.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.7",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "razorpay": "^2.9.9"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

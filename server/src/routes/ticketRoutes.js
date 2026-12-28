@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import {
+  getMyTickets,
+  getTicketByCode,
+} from '../controllers/registrationController.js';
+import { protect } from '../middleware/auth.js';
+
+const router = Router();
+
+router.use(protect);
+
+router.get('/my', getMyTickets);
+router.get('/:ticketCode', getTicketByCode);
+
+export default router;

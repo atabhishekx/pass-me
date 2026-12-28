@@ -1,0 +1,140 @@
+import { Calendar, CheckCircle2, Clock, Download, MapPin, Maximize2 } from 'lucide-react';
+import {
+  CATEGORY_LABELS,
+  formatEventDate,
+  formatEventTime,
+  formatINR,
+} from '../utils/formatters.js';
+
+const STATUS_BADGES = {
+  confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  pending: 'bg-amber-50 text-amber-800 border-amber-200',
+  cancelled: 'bg-rose-50 text-rose-700 border-rose-200',
+  expired: 'bg-slate-100 text-slate-600 border-slate-200',
+};
+
+export default function TicketCard({ ticket, onExpand }) {
+  const event = ticket.event || {};
+  const isConfirmed = ticket.registrationStatus === 'confirmed';
+
+  const handleDownload = () => {
+    if (!ticket.qrDataUrl) return;
+    const link = document.createElement('a');
+    link.href = ticket.qrDataUrl;
+    link.download = `${ticket.ticketCode || 'pass-me-ticket'}.png`;
+    link.click();
+  };
+
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+            {CATEGORY_LABELS[event.category] || event.category || 'Event pass'}
+          </p>
+          <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900">
+            {event.title || 'Event removed'}
+          </h3>
+        </div>
+        <span
+          className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold capitalize ${
+            STATUS_BADGES[ticket.registrationStatus] || STATUS_BADGES.expired
+          }`}
+        >
+          {ticket.registrationStatus}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <div className="space-y-1.5 text-xs text-slate-600">
+          <div className="flex items-center gap-2">
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+            <span>
+              {formatEventDate(event.date)}
+              {event.date && ` · ${formatEventTime(event.date)}`}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+            <span>{event.venue || 'Venue TBA'}</span>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              Pass code
+            </p>
+            <p className="mt-0.5 truncate font-mono text-base font-semibold text-slate-900">
+              {ticket.ticketCode || 'PENDING'}
+            </p>
+            <p className="mt-1 flex items-center gap-1 text-[11px] font-medium text-slate-600">
+              {ticket.checkedIn ? (
+                <>
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                  <span className="text-emerald-700">Checked in</span>
+                </>
+              ) : isConfirmed ? (
+                <>
+                  <Clock className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
+                  <span className="text-teal-700">Ready for entry</span>
+                </>
+              ) : (
+                <span className="capitalize">Payment: {ticket.paymentStatus}</span>
+              )}
+            </p>
+          </div>
+
+          {isConfirmed && ticket.qrDataUrl && (
+            <button
+              type="button"
+              onClick={() => onExpand(ticket)}
+              className="group relative shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 transition-colors hover:border-teal-500"
+              aria-label={`Enlarge QR code for ${ticket.ticketCode}`}
+            >
+              <img
+                src={ticket.qrDataUrl}
+                alt={`QR pass ${ticket.ticketCode}`}
+                className="h-20 w-20 object-contain"
+              />
+              <span className="absolute inset-0 flex items-center justify-center bg-slate-900/0 text-white opacity-0 transition-all group-hover:bg-slate-900/35 group-hover:opacity-100">
+                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="pass-tear-line mx-0" aria-hidden="true" />
+
+      <div className="flex items-center justify-between px-5 py-3 text-xs">
+        <span className="font-mono font-semibold text-slate-800">
+          {ticket.paymentStatus === 'free'
+            ? 'Free Pass'
+            : formatINR(ticket.amountPaid)}
+        </span>
+
+        {isConfirmed && ticket.qrDataUrl && (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onExpand(ticket)}
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
+            >
+              <Maximize2 className="h-3 w-3" aria-hidden="true" />
+              Show QR
+            </button>
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1 font-medium text-white hover:bg-slate-800"
+            >
+              <Download className="h-3 w-3" aria-hidden="true" />
+              Save
+            </button>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
