@@ -1,10 +1,10 @@
 import { v2 as cloudinary } from 'cloudinary';
-import { env } from './env.js';
+import { env, isRealValue } from './env.js';
 
 export const isCloudinaryConfigured = Boolean(
-  env.cloudinary.cloudName &&
-    env.cloudinary.apiKey &&
-    env.cloudinary.apiSecret
+  isRealValue(env.cloudinary.cloudName) &&
+    isRealValue(env.cloudinary.apiKey) &&
+    isRealValue(env.cloudinary.apiSecret)
 );
 
 if (isCloudinaryConfigured) {

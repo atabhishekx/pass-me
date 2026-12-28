@@ -1,6 +1,20 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Always resolve server/.env relative to this file so running from either
+// repo root or server/ loads the right configuration.
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+
+const PLACEHOLDER_PATTERN = /^(your_|replace_with_|rzp_test_your)/i;
+
+export const isRealValue = (value) => {
+  const trimmed = String(value || '').trim();
+  return Boolean(trimmed) && !PLACEHOLDER_PATTERN.test(trimmed);
+};
 
 const parseOrigins = (rawValue) => {
   if (!rawValue) return ['http://localhost:5173'];
@@ -24,6 +38,7 @@ export const env = {
   clientOrigins: parseOrigins(process.env.CLIENT_URL),
 
   mongodbUri: process.env.MONGODB_URI || '',
+  databaseName: process.env.DATABASE_NAME || '',
 
   jwtSecret: process.env.JWT_SECRET || '',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',

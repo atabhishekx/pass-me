@@ -1,10 +1,10 @@
 import Razorpay from 'razorpay';
-import { env } from './env.js';
+import { env, isRealValue } from './env.js';
 
 let razorpayInstance = null;
 
 export const isRazorpayConfigured = Boolean(
-  env.razorpay.keyId && env.razorpay.keySecret
+  isRealValue(env.razorpay.keyId) && isRealValue(env.razorpay.keySecret)
 );
 
 /**

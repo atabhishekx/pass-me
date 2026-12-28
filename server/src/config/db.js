@@ -9,6 +9,7 @@ export const connectDB = async () => {
   }
 
   const conn = await mongoose.connect(env.mongodbUri, {
+    ...(env.databaseName && { dbName: env.databaseName }),
     serverSelectionTimeoutMS: 10000,
     autoIndex: !env.isProduction,
   });

@@ -12,6 +12,7 @@ import ticketRoutes from './routes/ticketRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { ApiError } from './utils/ApiError.js';
 
 const app = express();
 
@@ -26,7 +27,7 @@ app.use(
       if (!origin || env.clientOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(new Error(`Origin ${origin} is not allowed by CORS.`));
+      return callback(new ApiError(403, `Origin ${origin} is not allowed by CORS.`));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
