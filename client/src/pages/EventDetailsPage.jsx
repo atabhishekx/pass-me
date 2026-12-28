@@ -16,6 +16,7 @@ import { ticketApi } from '../api/ticketApi.js';
 import { getErrorMessage } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { loadRazorpayScript } from '../utils/loadRazorpay.js';
+import EnrollmentSuccessModal from '../components/EnrollmentSuccessModal.jsx';
 import {
   CATEGORY_LABELS,
   CATEGORY_STYLES,
@@ -34,6 +35,7 @@ export default function EventDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [registering, setRegistering] = useState(false);
+  const [confirmedTicket, setConfirmedTicket] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -111,7 +113,7 @@ export default function EventDetailsPage() {
               toast.success(
                 `Payment verified! Pass code: ${verified.ticket.ticketCode}`
               );
-              navigate('/my-tickets');
+              setConfirmedTicket(verified.ticket);
             } catch (verifyErr) {
               toast.error(
                 getErrorMessage(verifyErr, 'Payment verification failed.')
@@ -147,7 +149,7 @@ export default function EventDetailsPage() {
         registeredCount: (prev.registeredCount || 0) + 1,
         availableSeats: Math.max(0, (prev.availableSeats ?? prev.capacity) - 1),
       }));
-      navigate('/my-tickets');
+      setConfirmedTicket(data.ticket);
     } catch (err) {
       toast.error(getErrorMessage(err, 'Could not complete registration.'));
     } finally {
@@ -291,6 +293,18 @@ export default function EventDetailsPage() {
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 sm:text-base">
               {event.description}
             </p>
+            {Array.isArray(event.tags) && event.tags.length > 0 && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {event.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </section>
 
           {event.institution && (
@@ -371,6 +385,12 @@ export default function EventDetailsPage() {
           </div>
         </aside>
       </div>
+
+      <EnrollmentSuccessModal
+        ticket={confirmedTicket}
+        user={user}
+        onClose={() => setConfirmedTicket(null)}
+      />
     </div>
   );
 }

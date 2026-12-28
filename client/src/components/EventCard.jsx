@@ -43,6 +43,12 @@ export default function EventCard({ event }) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
+        {event.organizerName && (
+          <p className="mb-1 truncate text-[11px] font-semibold uppercase tracking-wide text-teal-700">
+            {event.organizerName}
+          </p>
+        )}
+
         <h3 className="line-clamp-1 font-display text-lg font-bold text-slate-900 group-hover:text-teal-700">
           {event.title}
         </h3>
@@ -51,7 +57,20 @@ export default function EventCard({ event }) {
           {event.description}
         </p>
 
-        <div className="mt-4 space-y-1.5 text-xs text-slate-600">
+        {Array.isArray(event.tags) && event.tags.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1">
+            {event.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-3.5 space-y-1.5 text-xs text-slate-600">
           <div className="flex items-center gap-2">
             <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
             <span>{formatEventDate(event.date)}</span>
@@ -62,8 +81,22 @@ export default function EventCard({ event }) {
           </div>
         </div>
 
+        {/* Mini live capacity bar */}
+        <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+          <div
+            className={`h-full rounded-full transition-all duration-500 ${
+              isSoldOut
+                ? 'bg-rose-500'
+                : isFillingFast
+                ? 'bg-amber-500'
+                : 'bg-teal-600'
+            }`}
+            style={{ width: `${Math.max(4, fillPercent)}%` }}
+          />
+        </div>
+
         {/* Perforated ticket divider */}
-        <div className="pass-tear-line -mx-4 my-4" aria-hidden="true" />
+        <div className="pass-tear-line -mx-4 my-3.5" aria-hidden="true" />
 
         <div className="mt-auto flex items-center justify-between gap-2">
           <div>

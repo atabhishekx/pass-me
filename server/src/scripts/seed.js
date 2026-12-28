@@ -45,109 +45,253 @@ const ensureUser = async ({ name, email, password, role, department, yearOfStudy
   return user;
 };
 
+// Authentic TCET Mumbai events grounded in TSDW, Life@TCET, ACM SIGAI, S4DS, CSI-TCET & IETE-TCET
 const sampleEvents = (adminId) => [
   {
-    title: 'Zephyr AI Hackathon 2027',
+    title: 'Hackanova 4.0',
     description:
-      'A 24-hour flagship hackathon focused on applied AI, developer tooling, and real-world campus problem statements. Teams of up to 4 builders welcome.',
+      '2-day interdisciplinary coding hackathon on AI/ML & Blockchain under the theme "Redefining Norms through Intelligence". Includes Software and Hardware innovation tracks for teams of 2–4 builders.',
     category: 'technical',
+    tags: ['hackathon', 'ai', 'ml', 'blockchain'],
     bannerUrl:
       'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
     date: daysFromNow(14, 9, 0),
-    venue: 'Main Auditorium & Innovation Lab',
-    ticketPrice: 299,
-    capacity: 200,
-    organizerName: 'Abhishek Vishwakarma · AI & ML Committee',
+    venue: 'TCET Campus Auditorium & Labs',
+    ticketPrice: 0,
+    capacity: 240,
+    organizerName: 'CSI-TCET & AI Dept',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
   },
   {
-    title: 'Sojourn Cultural Night',
+    title: 'Zephyr 2026 — Annual Technical Festival',
     description:
-      'An evening of live student bands, choreographed showcases, and stage performances celebrating campus talent across departments.',
-    category: 'cultural',
+      'TCET’s flagship multi-day technical symposium organized by TSDW alongside ACM SIGAI, CSI, IEEE, and OWASP. Features 60+ coding contests, robotics challenges, CTF cybersecurity rounds, and hands-on tech workshops.',
+    category: 'technical',
+    tags: ['zephyr', 'tech-fest', 'robotics', 'ctf'],
     bannerUrl:
-      'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80',
-    date: daysFromNow(21, 18, 0),
-    venue: 'Open Air Amphitheatre',
+      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(21, 9, 30),
+    venue: 'TCET Main Campus, Kandivali (E)',
     ticketPrice: 199,
     capacity: 500,
-    organizerName: 'Sanchita Warkad · Cultural Council',
+    organizerName: 'TSDW · ACM SIGAI · CSI-TCET',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
   },
   {
-    title: 'Full-Stack API & System Design Workshop',
+    title: 'LeaderCon 2026',
     description:
-      'Hands-on session covering REST API architecture, MongoDB indexing, payment signature verification, and concurrency-safe ticketing systems.',
-    category: 'workshop',
-    bannerUrl:
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80',
-    date: daysFromNow(7, 14, 0),
-    venue: 'Seminar Hall B, 3rd Floor',
-    ticketPrice: 0,
-    capacity: 120,
-    organizerName: 'Radha · Developers Guild',
-    institution: env.institutionName,
-    status: 'published',
-    createdBy: adminId,
-  },
-  {
-    title: 'Inter-Department Futsal Cup',
-    description:
-      'Fast-paced 5-a-side knockout futsal tournament open to all undergraduate branches. Spectator entry passes issued instantly via QR.',
-    category: 'sports',
-    bannerUrl:
-      'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=80',
-    date: daysFromNow(10, 8, 30),
-    venue: 'College Sports Turf',
-    ticketPrice: 0,
-    capacity: 300,
-    organizerName: 'Krishna · Sports Committee',
-    institution: env.institutionName,
-    status: 'published',
-    createdBy: adminId,
-  },
-  {
-    title: 'Deploying Production LLMs — Guest Lecture',
-    description:
-      'Industry engineering talk on latency optimization, evaluation harnesses, and cost-aware inference pipelines for modern AI products.',
+      'One-day student leadership conference featuring keynote talks and fireside panels with industry leaders, founders, and notable TCET alumni.',
     category: 'guest-lecture',
+    tags: ['leadership', 'career', 'seminar'],
     bannerUrl:
       'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
-    date: daysFromNow(18, 11, 0),
-    venue: 'Auditorium A',
+    date: daysFromNow(10, 10, 0),
+    venue: 'TCET Main Auditorium',
     ticketPrice: 0,
-    capacity: 250,
-    organizerName: 'Department of AI & ML',
+    capacity: 300,
+    organizerName: 'TSDW Student Council',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
   },
   {
-    title: 'Open Source & GitHub Club Meetup',
+    title: 'Reflex 8.0 — E-Games Tournament',
     description:
-      'Beginner-friendly session on pull requests, issue triage, code reviews, and contributing to active open-source repositories.',
+      'TCET’s high-energy e-sports competition featuring online preliminary brackets and offline LAN finals on campus across popular tactical and arena titles.',
+    category: 'sports',
+    tags: ['esports', 'gaming', 'lan-finals'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(8, 13, 0),
+    venue: 'Campus Gaming Lab, Wing B',
+    ticketPrice: 99,
+    capacity: 128,
+    organizerName: 'TSDW Sports & E-Sports',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Bollywood Day & Talent Hunt',
+    description:
+      'Campus-wide cultural showcase celebrating singing, solo & group dance, costume contests, and live stage performances under a classic Bollywood theme.',
+    category: 'cultural',
+    tags: ['cultural', 'dance', 'singing', 'talent'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(16, 15, 30),
+    venue: 'TCET Open Air Amphitheatre',
+    ticketPrice: 0,
+    capacity: 450,
+    organizerName: 'TSDW Cultural Council',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Garba Day 2026',
+    description:
+      'Annual Navratri Garba celebration featuring live dhol, traditional Gujarati attire, group choreography rounds, and festive campus energy.',
+    category: 'cultural',
+    tags: ['garba', 'navratri', 'festival'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(28, 17, 30),
+    venue: 'TCET Auditorium / Ganesh Hall',
+    ticketPrice: 149,
+    capacity: 600,
+    organizerName: 'TSDW Cultural Council',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Debate E-Darbar 2026',
+    description:
+      'Inter-collegiate parliamentary debate competition with intra-college preliminary rounds followed by heated finals judged by faculty and literary alumni.',
     category: 'club',
+    tags: ['debate', 'literary', 'speaking'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(11, 14, 0),
+    venue: 'Seminar Hall A, 2nd Floor',
+    ticketPrice: 0,
+    capacity: 120,
+    organizerName: 'TSDW Literary Wing',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Techvision 2026 — Tech Expo',
+    description:
+      'One-day campus technology exhibition showcasing student engineering prototypes, live hardware demos, and project posters across departments.',
+    category: 'department',
+    tags: ['expo', 'prototypes', 'innovation'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(22, 10, 0),
+    venue: 'TCET Main Lobby & Atrium',
+    ticketPrice: 0,
+    capacity: 350,
+    organizerName: 'TSDW & Engineering Depts',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Clash of Prompts (Prompt Alchemy)',
+    description:
+      'Hands-on AI/ML prompt engineering challenge hosted by S4DS (AI&DS). Compete on structured reasoning, creative generation, and evaluation rubrics.',
+    category: 'workshop',
+    tags: ['ai', 'prompts', 'ml', 's4ds'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(6, 14, 30),
+    venue: 'ML Lab, AI & DS Wing',
+    ticketPrice: 0,
+    capacity: 90,
+    organizerName: 'S4DS (AI & DS Society)',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Dataverse 2026',
+    description:
+      'Competitive data-science datathon exploring real-world datasets, exploratory visualization, predictive modeling, and storytelling presentations.',
+    category: 'technical',
+    tags: ['datascience', 'datathon', 'analytics'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(19, 9, 30),
+    venue: 'TCET Analytics Lab',
+    ticketPrice: 0,
+    capacity: 110,
+    organizerName: 'S4DS (AI & DS Society)',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Multicon-W — Engineering Conference',
+    description:
+      'TCET’s flagship multi-disciplinary academic conference featuring parallel research tracks in AI, IoT, clean energy, computing, and engineering management.',
+    category: 'guest-lecture',
+    tags: ['conference', 'research', 'ieee'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(30, 9, 0),
+    venue: 'TCET Conference Complex, Mumbai',
+    ticketPrice: 499,
+    capacity: 250,
+    organizerName: 'CSI-TCET & Research Cell',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Aether — National Student Conference',
+    description:
+      'National student conference hosted by IETE-TCET bringing together electronics, telecom, embedded systems, and AI researchers for technical paper presentations.',
+    category: 'department',
+    tags: ['iete', 'electronics', 'conference'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(25, 10, 0),
+    venue: 'Seminar Hall C, E&TC Wing',
+    ticketPrice: 149,
+    capacity: 150,
+    organizerName: 'IETE-TCET',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Think AI 3.0',
+    description:
+      'Intensive AI hackathon & technical seminar hosted by IETE-TCET challenging teams to ship practical intelligent prototypes under tight demo deadlines.',
+    category: 'technical',
+    tags: ['ai', 'hackathon', 'iete'],
+    bannerUrl:
+      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+    date: daysFromNow(17, 9, 0),
+    venue: 'Innovation Lab, 4th Floor',
+    ticketPrice: 0,
+    capacity: 100,
+    organizerName: 'IETE-TCET',
+    institution: env.institutionName,
+    status: 'published',
+    createdBy: adminId,
+  },
+  {
+    title: 'Git & GitHub: Beyond Push & Pull',
+    description:
+      'Practical workshop covering branching workflows, rebasing, pull request reviews, conflict resolution, and open-source collaboration habits.',
+    category: 'workshop',
+    tags: ['git', 'github', 'devops'],
     bannerUrl:
       'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
     date: daysFromNow(5, 16, 0),
     venue: 'Lab 402, Computer Wing',
     ticketPrice: 0,
     capacity: 80,
-    organizerName: 'Open Source Club',
+    organizerName: 'IETE-TCET · Open Source Guild',
     institution: env.institutionName,
     status: 'published',
     createdBy: adminId,
   },
-  // Edge-case fixture: tiny capacity event intentionally filled to capacity
+  // Sold-out edge-case fixture
   {
     title: 'Founders Fireside Chat (VIP Lab)',
     description:
       'Intimate roundtable session for student builders — intentionally seeded at full capacity (2/2) to test sold-out and overbooking protection.',
     category: 'department',
+    tags: ['founders', 'vip', 'sold-out'],
     bannerUrl:
       'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=80',
     date: daysFromNow(12, 17, 0),
@@ -183,11 +327,10 @@ const ensureRegistration = async (spec) => {
         })
       : '';
 
-  const doc = await Registration.create({
+  return Registration.create({
     ...spec,
     qrDataUrl,
   });
-  return doc;
 };
 
 const syncEventCounters = async (eventIds) => {
@@ -248,136 +391,103 @@ const seed = async () => {
       studentId: 'PM-DEMO-003',
     });
 
-    // Seed events
     const eventMap = {};
-    let createdEvents = 0;
+    let upsertedEvents = 0;
     for (const item of sampleEvents(admin._id)) {
-      let ev = await Event.findOne({ title: item.title });
-      if (!ev) {
-        ev = await Event.create(item);
-        createdEvents += 1;
+      const existing = await Event.findOne({ title: item.title });
+      if (!existing) {
+        eventMap[item.title] = await Event.create(item);
+        upsertedEvents += 1;
+      } else {
+        // Keep event details/tags fresh without wiping counters
+        existing.description = item.description;
+        existing.tags = item.tags;
+        existing.organizerName = item.organizerName;
+        existing.venue = item.venue;
+        existing.bannerUrl = item.bannerUrl;
+        await existing.save();
+        eventMap[item.title] = existing;
       }
-      eventMap[item.title] = ev;
     }
 
-    const hackathon = eventMap['Zephyr AI Hackathon 2027'];
-    const cultural = eventMap['Sojourn Cultural Night'];
-    const workshop = eventMap['Full-Stack API & System Design Workshop'];
-    const futsal = eventMap['Inter-Department Futsal Cup'];
-    const lecture = eventMap['Deploying Production LLMs — Guest Lecture'];
-    const club = eventMap['Open Source & GitHub Club Meetup'];
+    const hackanova = eventMap['Hackanova 4.0'];
+    const zephyr = eventMap['Zephyr 2026 — Annual Technical Festival'];
+    const reflex = eventMap['Reflex 8.0 — E-Games Tournament'];
+    const garba = eventMap['Garba Day 2026'];
+    const promptClash = eventMap['Clash of Prompts (Prompt Alchemy)'];
+    const multicon = eventMap['Multicon-W — Engineering Conference'];
     const vip = eventMap['Founders Fireside Chat (VIP Lab)'];
 
-    // Transactional registrations covering paid, free, pending, failed, checked-in & sold-out
     const regSpecs = [
-      // Paid confirmed (not checked in)
       {
-        event: hackathon._id,
+        event: hackanova._id,
         user: sanchita._id,
-        ticketCode: 'PM-A1B2C3D4',
+        ticketCode: 'PM-A4C00001',
         registrationStatus: 'confirmed',
-        paymentStatus: 'paid',
-        amountPaid: hackathon.ticketPrice,
-        razorpayOrderId: 'order_SeedHack001',
-        razorpayPaymentId: 'pay_SeedHack001',
+        paymentStatus: 'free',
+        amountPaid: 0,
         checkedIn: false,
-        createdAt: daysAgo(6, 10, 20),
+        createdAt: daysAgo(5, 10, 15),
       },
-      // Paid confirmed (checked in)
       {
-        event: hackathon._id,
+        event: zephyr._id,
         user: radha._id,
-        ticketCode: 'PM-7E8C5D2F',
+        ticketCode: 'PM-2E9F0002',
         registrationStatus: 'confirmed',
         paymentStatus: 'paid',
-        amountPaid: hackathon.ticketPrice,
-        razorpayOrderId: 'order_SeedHack002',
-        razorpayPaymentId: 'pay_SeedHack002',
+        amountPaid: zephyr.ticketPrice,
+        razorpayOrderId: 'order_SeedZephyr001',
+        razorpayPaymentId: 'pay_SeedZephyr001',
         checkedIn: true,
-        checkedInAt: daysAgo(1, 18, 30),
+        checkedInAt: daysAgo(1, 17, 45),
         checkedInBy: admin._id,
-        createdAt: daysAgo(5, 14, 10),
+        createdAt: daysAgo(6, 12, 30),
       },
-      // Paid confirmed (Cultural)
       {
-        event: cultural._id,
+        event: reflex._id,
         user: krishna._id,
-        ticketCode: 'PM-4D5E6F70',
+        ticketCode: 'PM-3EF10003',
         registrationStatus: 'confirmed',
         paymentStatus: 'paid',
-        amountPaid: cultural.ticketPrice,
-        razorpayOrderId: 'order_SeedCult001',
-        razorpayPaymentId: 'pay_SeedCult001',
+        amountPaid: reflex.ticketPrice,
+        razorpayOrderId: 'order_SeedReflex001',
+        razorpayPaymentId: 'pay_SeedReflex001',
         checkedIn: false,
-        createdAt: daysAgo(4, 16, 45),
+        createdAt: daysAgo(4, 15, 0),
       },
-      // Paid pending (active hold for 15 min)
       {
-        event: cultural._id,
+        event: garba._id,
+        user: sanchita._id,
+        ticketCode: 'PM-6A4B0004',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'paid',
+        amountPaid: garba.ticketPrice,
+        razorpayOrderId: 'order_SeedGarba001',
+        razorpayPaymentId: 'pay_SeedGarba001',
+        checkedIn: false,
+        createdAt: daysAgo(3, 18, 20),
+      },
+      {
+        event: promptClash._id,
+        user: krishna._id,
+        ticketCode: 'PM-9F1A0005',
+        registrationStatus: 'confirmed',
+        paymentStatus: 'free',
+        amountPaid: 0,
+        checkedIn: false,
+        createdAt: daysAgo(2, 11, 5),
+      },
+      {
+        event: multicon._id,
         user: radha._id,
         registrationStatus: 'pending',
         paymentStatus: 'pending',
-        amountPaid: cultural.ticketPrice,
-        razorpayOrderId: 'order_SeedPending001',
+        amountPaid: multicon.ticketPrice,
+        razorpayOrderId: 'order_SeedMultiPend01',
         reservationExpiresAt: new Date(Date.now() + 15 * 60 * 1000),
         checkedIn: false,
-        createdAt: daysAgo(0, 12, 0),
+        createdAt: daysAgo(0, 10, 0),
       },
-      // Paid failed (cancelled attempt)
-      {
-        event: hackathon._id,
-        user: krishna._id,
-        registrationStatus: 'cancelled',
-        paymentStatus: 'failed',
-        amountPaid: hackathon.ticketPrice,
-        razorpayOrderId: 'order_SeedFailed001',
-        checkedIn: false,
-        createdAt: daysAgo(3, 9, 15),
-      },
-      // Free confirmed (Workshop, Futsal, Lecture, Club)
-      {
-        event: workshop._id,
-        user: krishna._id,
-        ticketCode: 'PM-3F4A1B8C',
-        registrationStatus: 'confirmed',
-        paymentStatus: 'free',
-        amountPaid: 0,
-        checkedIn: false,
-        createdAt: daysAgo(5, 11, 30),
-      },
-      {
-        event: futsal._id,
-        user: sanchita._id,
-        ticketCode: 'PM-9A0B4D6E',
-        registrationStatus: 'confirmed',
-        paymentStatus: 'free',
-        amountPaid: 0,
-        checkedIn: true,
-        checkedInAt: daysAgo(1, 9, 10),
-        checkedInBy: admin._id,
-        createdAt: daysAgo(7, 15, 5),
-      },
-      {
-        event: lecture._id,
-        user: radha._id,
-        ticketCode: 'PM-2C3D4E5F',
-        registrationStatus: 'confirmed',
-        paymentStatus: 'free',
-        amountPaid: 0,
-        checkedIn: false,
-        createdAt: daysAgo(2, 13, 25),
-      },
-      {
-        event: club._id,
-        user: krishna._id,
-        ticketCode: 'PM-8F9E0D1C',
-        registrationStatus: 'confirmed',
-        paymentStatus: 'free',
-        amountPaid: 0,
-        checkedIn: false,
-        createdAt: daysAgo(2, 17, 40),
-      },
-      // Sold-out edge case: 2/2 seats filled
       {
         event: vip._id,
         user: sanchita._id,
@@ -406,8 +516,8 @@ const seed = async () => {
       },
     ];
 
-    let seededRegs = 0;
-    let checkedInReg = null;
+    let createdRegs = 0;
+    let zephyrReg = null;
     for (const spec of regSpecs) {
       const before = await Registration.exists({
         event: spec.event,
@@ -415,35 +525,33 @@ const seed = async () => {
         ...(spec.ticketCode && { ticketCode: spec.ticketCode }),
       });
       const reg = await ensureRegistration(spec);
-      if (!before) seededRegs += 1;
-      if (spec.ticketCode === 'PM-7E8C5D2F') checkedInReg = reg;
+      if (!before) createdRegs += 1;
+      if (spec.ticketCode === 'PM-2E9F0002') zephyrReg = reg;
     }
 
-    // Recalculate exact event counters so stats match registrations 100%
     await syncEventCounters(Object.values(eventMap).map((e) => e._id));
 
-    // Seed sample CheckInLog audit trail (valid scan + duplicate attempt)
-    if (checkedInReg) {
-      const logCount = await CheckInLog.countDocuments();
-      if (logCount === 0) {
+    if (zephyrReg) {
+      const existsLog = await CheckInLog.exists({ ticketCode: 'PM-2E9F0002' });
+      if (!existsLog) {
         await CheckInLog.insertMany([
           {
-            registration: checkedInReg._id,
-            ticketCode: 'PM-7E8C5D2F',
+            registration: zephyrReg._id,
+            ticketCode: 'PM-2E9F0002',
             scanner: admin._id,
             valid: true,
             status: 'checked_in',
             message: 'Check-in successful for Radha.',
-            attemptedAt: daysAgo(1, 18, 30),
+            attemptedAt: daysAgo(1, 17, 45),
           },
           {
-            registration: checkedInReg._id,
-            ticketCode: 'PM-7E8C5D2F',
+            registration: zephyrReg._id,
+            ticketCode: 'PM-2E9F0002',
             scanner: admin._id,
             valid: false,
             status: 'already_checked_in',
-            message: 'Duplicate entry blocked: PM-7E8C5D2F was already checked in.',
-            attemptedAt: daysAgo(1, 18, 35),
+            message: 'Duplicate entry blocked: PM-2E9F0002 was already checked in.',
+            attemptedAt: daysAgo(1, 17, 48),
           },
         ]);
       }
@@ -457,7 +565,7 @@ const seed = async () => {
     ]);
 
     console.log(
-      `[seed] Complete. Added ${createdEvents} event(s), ${seededRegs} registration(s). Totals: users=${totalUsers}, events=${totalEvents}, registrations=${totalRegs}, checkInLogs=${totalLogs}`
+      `[seed] TCET seed complete. Added ${upsertedEvents} event(s), ${createdRegs} registration(s). Totals: users=${totalUsers}, events=${totalEvents}, registrations=${totalRegs}, checkInLogs=${totalLogs}`
     );
   } catch (err) {
     console.error('[seed] Failed:', err.message);

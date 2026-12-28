@@ -83,6 +83,10 @@ const eventSchema = new mongoose.Schema(
       maxlength: [120, 'Organizer name cannot exceed 120 characters.'],
       default: '',
     },
+    tags: {
+      type: [String],
+      default: [],
+    },
     institution: {
       type: String,
       trim: true,
