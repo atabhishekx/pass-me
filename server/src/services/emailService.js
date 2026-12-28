@@ -12,11 +12,16 @@ const getTransporter = () => {
 
   if (!transporter) {
     transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
       auth: {
-        user: env.email.user,
-        pass: env.email.pass,
+        user: env.email.user.trim(),
+        pass: env.email.pass.replace(/\s+/g, ''),
       },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
     });
   }
 

@@ -12,6 +12,8 @@ export default function MyTicketsPage() {
   const [error, setError] = useState('');
   const [activeTicket, setActiveTicket] = useState(null);
 
+  const [reloadTick, setReloadTick] = useState(0);
+
   useEffect(() => {
     let active = true;
 
@@ -32,7 +34,7 @@ export default function MyTicketsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [reloadTick]);
 
   useEffect(() => {
     if (!activeTicket) return undefined;
@@ -101,6 +103,7 @@ export default function MyTicketsPage() {
                 key={ticket._id}
                 ticket={ticket}
                 onExpand={setActiveTicket}
+                onCancelled={() => setReloadTick((n) => n + 1)}
               />
             ))}
           </div>

@@ -25,4 +25,8 @@ export const ticketApi = {
     const { data } = await api.post(`/tickets/${encodeURIComponent(ticketCode)}/email`);
     return data;
   },
+  async cancelEnrollment(ticketCode) {
+    const { data } = await api.post(`/tickets/${encodeURIComponent(ticketCode)}/cancel`);
+    return data;
+  },
 };

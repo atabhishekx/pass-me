@@ -599,3 +599,89 @@ export const resendTicketEmail = asyncHandler(async (req, res) => {
     message: `QR pass emailed to ${ticket.user.email}.`,
   });
 });
+
+const CANCEL_CUTOFF_HOURS = 72;
+const CANCEL_CUTOFF_MS = CANCEL_CUTOFF_HOURS * 60 * 60 * 1000;
+
+/**
+ * @route   POST /api/tickets/:ticketCode/cancel
+ * @access  Private (Ticket owner or Admin)
+ * @desc    Cancel enrollment at least 72 hours before event start and release the seat
+ */
+export const cancelEnrollment = asyncHandler(async (req, res) => {
+  const code = extractTicketCode(req.params.ticketCode);
+  if (!code) {
+    throw new ApiError(400, 'Invalid ticket code format. Expected PM-XXXXXXXX.');
+  }
+
+  const ticket = await Registration.findOne({ ticketCode: code }).populate(
+    'event',
+    'title date venue ticketPrice'
+  );
+
+  if (!ticket) {
+    throw new ApiError(404, 'Ticket not found.');
+  }
+
+  if (
+    ticket.user.toString() !== req.user._id.toString() &&
+    req.user.role !== 'admin'
+  ) {
+    throw new ApiError(403, 'You do not have permission to cancel this enrollment.');
+  }
+
+  if (ticket.checkedIn) {
+    throw new ApiError(409, 'Cannot cancel a ticket that has already been checked in.');
+  }
+
+  if (ticket.registrationStatus !== 'confirmed') {
+    throw new ApiError(
+      400,
+      `Enrollment cannot be cancelled (current status: ${ticket.registrationStatus}).`
+    );
+  }
+
+  const eventDate = ticket.event?.date ? new Date(ticket.event.date) : null;
+  if (!eventDate || eventDate.getTime() - Date.now() < CANCEL_CUTOFF_MS) {
+    throw new ApiError(
+      400,
+      `Enrollment can only be cancelled at least ${CANCEL_CUTOFF_HOURS} hours before the event starts.`
+    );
+  }
+
+  const nextPaymentStatus =
+    ticket.paymentStatus === 'paid' ? 'refunded' : ticket.paymentStatus;
+
+  const cancelled = await Registration.findOneAndUpdate(
+    {
+      _id: ticket._id,
+      registrationStatus: 'confirmed',
+      checkedIn: false,
+    },
+    {
+      $set: {
+        registrationStatus: 'cancelled',
+        paymentStatus: nextPaymentStatus,
+      },
+    },
+    { returnDocument: 'after' }
+  );
+
+  if (!cancelled) {
+    throw new ApiError(409, 'Enrollment could not be cancelled because its status changed.');
+  }
+
+  await Event.updateOne(
+    { _id: cancelled.event, registeredCount: { $gt: 0 } },
+    { $inc: { registeredCount: -1 } }
+  );
+
+  res.status(200).json({
+    success: true,
+    message:
+      ticket.paymentStatus === 'paid'
+        ? `Enrollment cancelled for ${code}. Seat released and refund marked for processing.`
+        : `Enrollment cancelled for ${code}. Your seat has been released.`,
+    data: { ticket: cancelled },
+  });
+});

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { Calendar, CheckCircle2, Clock, Download, Mail, MapPin, Maximize2 } from 'lucide-react';
+import { Calendar, CheckCircle2, Clock, Download, Mail, MapPin, Maximize2, XCircle } from 'lucide-react';
 import { ticketApi } from '../api/ticketApi.js';
 import { getErrorMessage } from '../api/client.js';
 import {
@@ -17,10 +17,37 @@ const STATUS_BADGES = {
   expired: 'bg-slate-100 text-slate-600 border-slate-200',
 };
 
-export default function TicketCard({ ticket, onExpand }) {
+const CANCEL_WINDOW_MS = 72 * 60 * 60 * 1000;
+
+export default function TicketCard({ ticket, onExpand, onCancelled }) {
   const event = ticket.event || {};
   const isConfirmed = ticket.registrationStatus === 'confirmed';
   const [sendingEmail, setSendingEmail] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+
+  const canCancel =
+    isConfirmed &&
+    !ticket.checkedIn &&
+    event.date &&
+    new Date(event.date).getTime() - Date.now() >= CANCEL_WINDOW_MS;
+
+  const handleCancel = async () => {
+    const ok = window.confirm(
+      `Cancel enrollment for "${event.title}" (${ticket.ticketCode})? This releases your seat immediately.`
+    );
+    if (!ok) return;
+
+    setCancelling(true);
+    try {
+      const res = await ticketApi.cancelEnrollment(ticket.ticketCode);
+      toast.success(res.message || 'Enrollment cancelled.');
+      if (onCancelled) onCancelled();
+    } catch (err) {
+      toast.error(getErrorMessage(err, 'Could not cancel enrollment.'));
+    } finally {
+      setCancelling(false);
+    }
+  };
 
   const handleSendEmail = async () => {
     if (!ticket.ticketCode) return;
@@ -162,6 +189,29 @@ export default function TicketCard({ ticket, onExpand }) {
           </div>
         )}
       </div>
+
+      {isConfirmed && !ticket.checkedIn && (
+        <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-5 py-2.5 text-[11px]">
+          {canCancel ? (
+            <>
+              <span className="text-slate-500">Free cancellation &ge;72h prior</span>
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={handleCancel}
+                className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:text-rose-700 disabled:opacity-50"
+              >
+                <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                {cancelling ? 'Cancelling...' : 'Cancel enrollment'}
+              </button>
+            </>
+          ) : (
+            <span className="text-slate-500">
+              Cancellation closed (within 72h of event)
+            </span>
+          )}
+        </div>
+      )}
     </article>
   );
 }
