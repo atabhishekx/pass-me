@@ -152,38 +152,38 @@ export default function TicketCard({ ticket, onExpand, onCancelled }) {
 
       <div className="pass-tear-line mx-0" aria-hidden="true" />
 
-      <div className="flex items-center justify-between px-5 py-3 text-xs">
-        <span className="font-mono font-semibold text-slate-800">
+      <div className="flex flex-col gap-3 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <span className="font-mono text-sm font-semibold text-slate-800 sm:text-xs">
           {ticket.paymentStatus === 'free'
             ? 'Free Pass'
             : formatINR(ticket.amountPaid)}
         </span>
 
         {isConfirmed && ticket.qrDataUrl && (
-          <div className="flex items-center gap-1.5">
+          <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-1.5">
             <button
               type="button"
               disabled={sendingEmail}
               onClick={handleSendEmail}
-              className="inline-flex items-center gap-1 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 font-medium text-teal-800 hover:bg-teal-100 disabled:opacity-60"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 font-medium text-teal-800 hover:bg-teal-100 disabled:opacity-60 sm:min-h-0 sm:rounded-md sm:py-1"
             >
-              <Mail className="h-3 w-3" aria-hidden="true" />
-              {sendingEmail ? 'Sending...' : 'Email'}
+              <Mail className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+              {sendingEmail ? '...' : 'Email'}
             </button>
             <button
               type="button"
               onClick={() => onExpand(ticket)}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 sm:min-h-0 sm:rounded-md sm:py-1"
             >
-              <Maximize2 className="h-3 w-3" aria-hidden="true" />
+              <Maximize2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
               QR
             </button>
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1 font-medium text-white hover:bg-slate-800"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 font-medium text-white hover:bg-slate-800 sm:min-h-0 sm:rounded-md sm:py-1"
             >
-              <Download className="h-3 w-3" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
               Save
             </button>
           </div>

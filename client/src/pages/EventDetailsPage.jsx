@@ -209,7 +209,7 @@ export default function EventDetailsPage() {
   const isSoldOut = seatsLeft === 0;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 sm:pt-10 lg:pb-12">
       <Link
         to="/"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
@@ -218,15 +218,15 @@ export default function EventDetailsPage() {
         All events
       </Link>
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:mt-5">
         <img
           src={event.bannerUrl || FALLBACK_BANNER}
           alt={event.title}
-          className="aspect-[21/9] w-full object-cover"
+          className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
         />
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-8 sm:mt-8 lg:grid-cols-3">
         {/* Main event details */}
         <div className="lg:col-span-2">
           <div className="flex flex-wrap items-center gap-2">
@@ -384,6 +384,42 @@ export default function EventDetailsPage() {
             </div>
           </div>
         </aside>
+      </div>
+
+      {/* Sticky mobile bottom CTA bar */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden"
+        style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      >
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="font-mono text-lg font-bold leading-tight text-slate-900">
+              {formatINR(event.ticketPrice)}
+            </p>
+            <p className="text-[11px] font-medium text-slate-500">
+              {isSoldOut ? 'Sold out' : `${seatsLeft} / ${event.capacity} seats left`}
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={isSoldOut || registering}
+            onClick={handleRegister}
+            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:bg-slate-300 disabled:text-slate-600"
+          >
+            <Ticket className="h-4 w-4" aria-hidden="true" />
+            {isSoldOut
+              ? 'Sold out'
+              : registering
+              ? 'Processing...'
+              : event.ticketPrice === 0
+              ? isAuthenticated
+                ? 'Claim pass'
+                : 'Log in'
+              : isAuthenticated
+              ? 'Buy pass'
+              : 'Log in'}
+          </button>
+        </div>
       </div>
 
       <EnrollmentSuccessModal

@@ -163,32 +163,32 @@ export default function HomePage() {
           className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl"
         />
 
-        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-22">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-22">
           <div className="animate-fade-up lg:col-span-7">
-            <p className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-200">
+            <p className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/10 px-3 py-1 text-[11px] font-semibold text-teal-200 sm:text-xs">
               <span className="h-2 w-2 animate-pulse rounded-full bg-teal-400" aria-hidden="true" />
               Instant QR issuance &middot; Live gate verification
             </p>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-4 font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
               Instant QR fest passes.
               <br />
               <span className="text-teal-300">Zero gate queues.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
               Book free or paid campus events in seconds. Every pass gets a
               cryptographic <span className="font-mono font-semibold text-white">PM-</span> code
               verified once at the gate — built for high-speed college fests.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href="#events"
-                className="inline-flex items-center justify-center rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:-translate-y-0.5 hover:bg-teal-400"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-teal-500 px-5 py-3 text-sm font-semibold text-slate-950 transition-all hover:-translate-y-0.5 hover:bg-teal-400 sm:w-auto sm:py-2.5"
               >
                 Explore events
               </a>
-              <span className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-2.5 text-xs font-medium text-slate-300">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              <span className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-2.5 text-xs font-medium text-slate-300 sm:w-auto">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                 Razorpay verified &middot; Atomic seat caps
               </span>
             </div>
@@ -383,7 +383,7 @@ export default function HomePage() {
 
         {/* Category pill bar */}
         <div
-          className="mt-5 flex items-center gap-2 overflow-x-auto pb-2"
+          className="no-scrollbar mt-5 flex snap-x items-center gap-2 overflow-x-auto pb-2"
           role="tablist"
           aria-label="Event categories"
         >

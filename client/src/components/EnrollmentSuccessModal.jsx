@@ -57,7 +57,7 @@ export default function EnrollmentSuccessModal({ ticket, user, onClose }) {
       onClick={onClose}
     >
       <div
-        className="animate-modal-pop relative w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="animate-modal-pop relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Confetti blaster burst */}
