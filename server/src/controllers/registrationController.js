@@ -339,7 +339,7 @@ export const verifyPayment = asyncHandler(async (req, res) => {
             reservationExpiresAt: null,
           },
         },
-        { new: true }
+        { returnDocument: 'after' }
       );
       if (failed) {
         await Event.updateOne(
@@ -387,7 +387,7 @@ export const verifyPayment = asyncHandler(async (req, res) => {
         reservationExpiresAt: null,
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   if (!confirmed) {
@@ -473,7 +473,7 @@ export const markPaymentFailed = asyncHandler(async (req, res) => {
         reservationExpiresAt: null,
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   if (updated) {

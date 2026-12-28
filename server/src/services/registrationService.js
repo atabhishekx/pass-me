@@ -51,7 +51,7 @@ export const releaseExpiredReservations = async (eventId = null) => {
           reservationExpiresAt: null,
         },
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (updated) {
@@ -80,7 +80,7 @@ export const reserveSeatAtomically = async (eventId) => {
       },
     },
     { $inc: { reservedCount: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   );
 };
 
@@ -99,6 +99,6 @@ export const claimFreeSeatAtomically = async (eventId) => {
       },
     },
     { $inc: { registeredCount: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   );
 };

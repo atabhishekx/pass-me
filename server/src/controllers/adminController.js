@@ -357,7 +357,7 @@ export const checkInTicket = asyncHandler(async (req, res) => {
         checkedInBy: req.user._id,
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   )
     .populate('event', 'title category date venue ticketPrice')
     .populate('user', 'name email department yearOfStudy studentId')
